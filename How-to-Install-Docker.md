@@ -19,6 +19,14 @@ brew install docker
 ```
 I don't recommend going the brew route because brew sets up a bunch of soft links and I have little knowledge about how brew sets up docker on your machine.
 
+6. Finally you need to set up a certificate on your macbook
+
+```
+openssl genrsa -out client.key 4096
+openssl req -new -x509 -text -key client.key -out client.cert
+```
+
+
 ### Install on Linux 
 Just run these lines of code lol. It basically updates your machine then you need to add yourself as an authenticated user.
 ```
