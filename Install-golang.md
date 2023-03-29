@@ -1,39 +1,33 @@
 ```bash
 #!/bin/bash
-# Determine where to install golang binary
+
+# Set location of GOPATH with $DIR
 export DIR=/usr/local
-release_list=https://golang.org/dl/
-SOURCE=https://storage.googleapis.com/golang
-# Figures out what OS you are using
-os=$(uname -s | tr "[:upper:]" "[:lower:]")
-# Determines the arch distribution of your current machine using switch cases
-arch_probe="uname -m"
-arch=$($arch_probe)
-case "$arch" in
+# Determines the ARCH distribution of your current machine using switch cases
+ARCH=$(uname -m)
+case "$ARCH" in
     i*)
-        arch=386
+        ARCH=386
         ;;
     x*)
-        arch=amd64
+        ARCH=amd64
         ;;
     aarch64)
-        #arch=armv6l
-        arch=arm64
+        ARCH=arm64
         ;;
     armv7l)
-        # Go project does not provide a binary release for armv71
         echo 'armv7l is not supported, using armv6l'
-        arch=armv6l
+        ARCH=armv6l
         ;;
 esac
 # Performs a quick query for golang releases, excluding beta distributions
 queryReleaseList() {
     local fetch="$*"
     if hash "jq" 2>/dev/null; then
-        local rl="$release_list?mode=json"
+        local rl='https://golang.org/dl/?mode=json'
         $fetch "$rl" | jq -r '.[].files[].version' | sort | uniq | grep -v -E 'go[0-9\.]+(beta|rc)'| sed -e 's/go//' | sort -V
     else
-        $fetch "$release_list" | grep -v -E 'go[0-9\.]+(beta|rc)' | grep -E -o 'go[0-9\.]+' | grep -E -o '[0-9]\.[0-9]+(\.[0-9]+)?' | sort -V | uniq
+        $fetch 'https://golang.org/dl/' | grep -v -E 'go[0-9\.]+(beta|rc)' | grep -E -o 'go[0-9\.]+' | grep -E -o '[0-9]\.[0-9]+(\.[0-9]+)?' | sort -V | uniq
     fi
 }
 # From the query to fetch all golang releases, we pull the latest stable release
@@ -56,10 +50,14 @@ fetchUpdate() {
 # Performs the function call to pull the latest stable release
 fetchUpdate
 # Set our variables
-label=go$release.$os-$arch
-FILENAME=$label.tar.gz
-URL=$SOURCE/$FILENAME
+FILENAME=go${release}.$(uname -s | tr "[:upper:]" "[:lower:]")-$ARCH.tar.gz
+echo "$FILENAME"
+URL=https://storage.googleapis.com/golang/${FILENAME}
 # Download and decompress golang stable release
-wget $URL
-tar xf $FILENAME -C $DIR && rm $FILENAME
+echo "
+wget $URL"
+wget "$URL"
+echo "
+tar xf $FILENAME -C $DIR && rm $FILENAME"
+tar xf "$FILENAME" -C $DIR && rm "$FILENAME"
 ```
