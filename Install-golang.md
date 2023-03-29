@@ -1,9 +1,9 @@
 ```bash
 #!/bin/bash
+# Determine where to install golang binary
+export DIR=/usr/local
 release_list=https://golang.org/dl/
 SOURCE=https://storage.googleapis.com/golang
-# TODO Refine logic for setting up GOPATH in other locations
-export DIR=/usr/local
 # Figures out what OS you are using
 os=$(uname -s | tr "[:upper:]" "[:lower:]")
 # Determines the arch distribution of your current machine using switch cases
