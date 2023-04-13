@@ -9,9 +9,6 @@ run:
 
 linters-settings:
   tenv:
-    # The option `all` will run against whole test files (`_test.go`) regardless of method/function signatures.
-    # Otherwise, only methods that take `*testing.T`, `*testing.B`, and `testing.TB` as arguments are checked.
-    # Default: false
     all: true
 
   misspell:
