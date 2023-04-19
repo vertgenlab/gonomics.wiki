@@ -1,6 +1,4 @@
-# Git Help
-
-### Creating a Branch
+## Creating a Branch
 Never work directly on `main` branch. Create a new branch to commit any changes. 
 
 First get the latest version of the `main` branch
@@ -16,7 +14,7 @@ Push the branch to github
 ```shell
 git push origin [name-of-new-branch]
 ```
-### Merge main into your branch
+## Merge main into your branch
 Try to keep your brach upto date with the `main` branch to prevent merge conflicts. Here is one way to do this.
 
 First update your local main branch
