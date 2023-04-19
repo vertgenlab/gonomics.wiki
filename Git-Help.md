@@ -15,7 +15,7 @@ Push the branch to github
 git push origin [name-of-new-branch]
 ```
 ## Merge main into your branch
-Try to keep your brach upto date with the `main` branch to prevent merge conflicts. Here is one way to do this.
+Try to keep your branch up to date with the `main` branch to prevent merge conflicts. Here is one way to do this.
 
 First update your local main branch
 ```shell
