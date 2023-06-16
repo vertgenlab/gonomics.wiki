@@ -23,6 +23,6 @@
 
 # Other Resources:
 
-## [One-Based Vs Zero-Based Coordinate Systems](https://www.biostars.org/p/84686/)
+#### [One-Based Vs Zero-Based Coordinate Systems](https://www.biostars.org/p/84686/)
 
-## [UCSC Interval Type Explanation](http://genome.ucsc.edu/blog/the-ucsc-genome-browser-coordinate-counting-systems/)
+#### [UCSC Interval Type Explanation](http://genome.ucsc.edu/blog/the-ucsc-genome-browser-coordinate-counting-systems/)
