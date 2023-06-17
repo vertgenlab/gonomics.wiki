@@ -82,6 +82,29 @@ func TestNucleotideCounts(t *testing.T) {
 }
 ```
 # Benchmarking
+Much like a test, a benchmark is also placed in a `_test.go` file in the package you wish to benchmark. It is a function that looks like this:
+
+```golang
+func BenchmarkNucleotideCounts(b *testing.B) {
+    testCases := []struct {
+        name string
+        dna  string
+    }{
+        {"10 characters", "ACGTACGTAC"},
+        {"100 characters", strings.Repeat("ACGT", 25)},
+        {"1000 characters", strings.Repeat("ACGT", 250)},
+        // Add more cases as needed
+    }
+
+    for _, tc := range testCases {
+        b.Run(tc.name, func(b *testing.B) {
+            for i := 0; i < b.N; i++ {
+                NucleotideCounts(tc.dna)
+            }
+        })
+    }
+}
+```
 
 # References
 - [Go Testing Package Documentation](https://golang.org/pkg/testing/)
