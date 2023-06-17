@@ -1,0 +1,2 @@
+# Summary
+This document outlines approach to writing tests and benchmarks in Gonomics repository. These agreements/processes should be iteratively and routinely updated using collaborative discussions, updating as the lab grows and change.
