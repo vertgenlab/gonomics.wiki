@@ -81,6 +81,7 @@ func TestNucleotideCounts(t *testing.T) {
 	}
 }
 ```
+# Benchmarking
 
 # References
 - [Go Testing Package Documentation](https://golang.org/pkg/testing/)
