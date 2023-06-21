@@ -1,4 +1,4 @@
-**1. Running gonomics command line tools**
+## **1. Running gonomics command line tools**
 
 To see usage statements simply run the tool with no arguments.
 - `~/go/bin/command`
@@ -27,7 +27,7 @@ options:
 2023/06/19 14:01:01 gtfToBed.go:72: Error: expecting 2 arguments, but got 0
 ```
 
-**2. Building new command line tools with gonomics packages**
+## **2. Building new command line tools with gonomics packages**
 
 *An example of this code and testing structure can be found in `gonomics/cmd/newTool`*
 
