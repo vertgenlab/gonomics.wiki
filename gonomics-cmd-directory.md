@@ -37,7 +37,7 @@ Go syntax requires that any function that will be used outside of a single packa
 
 Generally, in gonomics we have a package for a file type where we have an implementation as a struct in our code base. So if you plan to read in a file, look for a package in gonomics with that file type as its name. 
 
-- `gonomics/bed` if you wanted to use in a bed file.
+- `gonomics/bed` if you wanted to read in a bed file.
 
 These packages will have read and write functions as well as some other useful tools within them. All you would have to do from there to read in a bed file is import the package into your newTool.go file in the command directory.
 
