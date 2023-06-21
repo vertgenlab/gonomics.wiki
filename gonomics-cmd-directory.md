@@ -41,7 +41,8 @@ Generally, in gonomics we have a package for a file type where we have an implem
 
 These packages will have read and write functions as well as some other useful tools within them. All you would have to do from there to read in a bed file is import the package into your newTool.go file in the command directory.
 
-``` golang
+``` 
+golang
 
 //gonomics/cmd/newTool.go
 
@@ -58,7 +59,8 @@ functionForTheTool(arguments){
 
 Let's say you wanted to use this command to read in a bed file and create an amino acid code from each of its regions. That function may look something like this:
 
-``` golang
+``` 
+golang
 
 //gonomics/cmd/newTool.go
 
