@@ -64,12 +64,12 @@ golang
 
 //gonomics/cmd/newTool.go
 
-func functionForTheTool(b string, f string, output string) {
-	bedSeq := make([][]dna.Base, len(b))
-	aaSeq := make([][]dna.AminoAcid, len(b))
+func functionForTheTool(bed string, fasta string, output string) {
+	bedSeq := make([][]dna.Base, len(bed))
+	aaSeq := make([][]dna.AminoAcid, len(bed))
 	var outRecord []string
-	bedRecords := bed.Read(b)
-	fastaRecord := fasta.Read(f)
+	bedRecords := bed.Read(bed)
+	fastaRecord := fasta.Read(fasta)
 
 	for i := range bedRecords {
 		for j := range fastaRecord[0].Seq { //this assumes one fasta record in the file
