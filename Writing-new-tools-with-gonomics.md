@@ -36,10 +36,12 @@ Let's say you wanted to use this command to read in a bed file and create an ami
 package main
 
 import ( //go formatting requires these to be written in alphabetical order
+   "flag"
+   "fmt"
    "github.com/vertgenlab/gonomics/bed"
    "github.com/vertgenlab/gonomics/dna"
    "github.com/vertgenlab/gonomics/fasta"
-   "github.com/vertgenlab/gonomics/fileio"
+   "log"
 )
 
 func functionForTheTool(bed string, fasta string, output string) { //again, the inputs are file names so they are read as strings for the argument specification. Since we are writing out a file there is no return argument.
