@@ -88,3 +88,5 @@ func main() {
 	functionForTheTool(bedFile, fastaFile, outFile)
 }
 ```
+
+Notice that any function that's called has the package name, a period and then a capitalized function name: `bed.Read(arguments)`
