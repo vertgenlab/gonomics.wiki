@@ -1,21 +1,23 @@
 ## **Running gonomics command line tools**
 
-To see usage statements simply run the tool with no arguments.
+The default location for Go binaries is `~/go/bin`.  This is where all the binaries are placed when you run `go install ...` when in the `gonomics` directory.  To compile and install a single binary: change to the directory containing the code for that binary and type `go install`.  The code for each command is located in `gonomics/cmd/command`.
+
+To print a usage statement for any command, run the command with no arguments.
 - `~/go/bin/command`
 
 The output will give details about options available for that tool and the syntax that it expects for arguments. All option names must follow a dash to be recognized.
 - `~/go/bin/command -option input output`
 
 Some options will require a specified input from the user, such as a file path or a bool.
-- `~/go/bin/command -option=true -option=filepath input output`
+- `~/go/bin/command -optionOne=true -optionTwo=filepath input output`
 
-If multiple commands need to be used in conjunction for a pipeline they can be piped together like bash commands with a small change if the file has an argument dedicated to an output file.
-- `~/go/bin/command -option=true input stdout | ~/go/bin/command2 -option=filepath input output`
+If multiple commands need to be used in conjunction for a pipeline they can be piped together with a small change if the file has an argument dedicated to an output file.  Using the keyword `stdout` instead of a filename will send the output to standard out and using the keyword `stdin` will read from standard input.
+- `~/go/bin/command -option=true inputFilename stdout | ~/go/bin/command2 -option=filepath stdin outputFilename`
 
 **EX:**
 
 ```
- ./gtfToBed 
+> ./gtfToBed 
 gtfToBed - Converts a gtf file into bed format.
 Usage:
 gtfToBed in.gtf out.bed
@@ -41,26 +43,24 @@ Generally, in gonomics we have a package for a file type where we have an implem
 
 These packages will have read and write functions as well as some other useful tools within them. All you would have to do from there to read in a bed file is import the package into your newTool.go file in the command directory.
 
-``` 
-golang
+```golang
 
 //gonomics/cmd/newTool.go
 
 package main
 
 import (
-"github.com/vertgenlab/gonomics/bed"
+	"github.com/vertgenlab/gonomics/bed"
 )
 
 functionForTheTool(arguments){
- bedRecords := bed.Read(bedFileFromArguments)
+	bedRecords := bed.Read(bedFileFromArguments)
 }
 ```
 
 Let's say you wanted to use this command to read in a bed file and create an amino acid code from each of its regions. That function may look something like this:
 
-``` 
-golang
+```golang
 
 //gonomics/cmd/newTool.go
 
