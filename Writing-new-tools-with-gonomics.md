@@ -16,14 +16,14 @@ These packages will have read and write functions as well as some other useful t
 
 //gonomics/cmd/newTool.go
 
-package main
+package main //required if working in the cmd directory, for packages this will say "package packageName"
 
 import (
 	"github.com/vertgenlab/gonomics/bed"
 )
 
-functionForTheTool(arguments){
-	bedRecords := bed.Read(bedFileFromArguments)
+functionForTheTool(bedFile string){ //this is an example of a function that takes in a bed file's name (type string) and reads it. Notice there are no return arguments.
+	bedRecords := bed.Read(bedFile)
 }
 ```
 
@@ -33,33 +33,42 @@ Let's say you wanted to use this command to read in a bed file and create an ami
 
 //gonomics/cmd/newTool.go
 
-func functionForTheTool(bed string, fasta string, output string) {
+package main
+
+import ( //go formatting requires these to be written in alphabetical order
+   "github.com/vertgenlab/gonomics/bed"
+   "github.com/vertgenlab/gonomics/dna"
+   "github.com/vertgenlab/gonomics/fasta"
+   "github.com/vertgenlab/gonomics/fileio"
+)
+
+func functionForTheTool(bed string, fasta string, output string) { //again, the inputs are file names so they are read as strings for the argument specification. Since we are writing out a file there is no return argument.
 	bedSeq := make([][]dna.Base, len(bed))
 	aaSeq := make([][]dna.AminoAcid, len(bed))
 	var outRecord []string
 	bedRecords := bed.Read(bed)
 	fastaRecord := fasta.Read(fasta)
 
-	for i := range bedRecords {
-		for j := range fastaRecord[0].Seq { //this assumes one fasta record in the file
-			if bedRecords[i].ChromStart <= j && j < bedRecords[i].ChromEnd {
-				bedSeq[i] = append(bedSeq[i], fastaRecord[0].Seq[j])
+	for i := range bedRecords { //go through each line of the bed
+		for j := range fastaRecord[0].Seq { //this assumes one fasta record in the file, and we are looping through each base of that record
+			if bedRecords[i].ChromStart <= j && j < bedRecords[i].ChromEnd { //if the position in the fasta is the coordinates of a bed record
+				bedSeq[i] = append(bedSeq[i], fastaRecord[0].Seq[j]) //add the sequence to a file containing the sequences of each bed
 			}
 		}
-		aaSeq[i] = append(aaSeq[i], dna.TranslateSeq(bedSeq[i])...)
+		aaSeq[i] = append(aaSeq[i], dna.TranslateSeq(bedSeq[i])...) //take each sequence from a bed and translate all of them into amino acids
 	}
 
-	for k := range aaSeq {
-		for l := range aaSeq[k] {
-			outRecord = append(outRecord, dna.AminoAcidToString(aaSeq[k][l]))
+	for k := range aaSeq { //in order to write this out in a human-readable format we need to translate again from amino acid (coded as a byte) into a string, so for each amino acid sequence that we found
+		for l := range aaSeq[k] { //go through each individual amino acid
+			outRecord = append(outRecord, dna.AminoAcidToString(aaSeq[k][l])) //make each byte into a string and store it in outRecord
 		}
 	}
 
-	fileio.Write(output, outRecord)
+	fileio.Write(output, outRecord) //write outRecord to our output file name from the arguments at the function declaration.
 
 }
 
-func usage() {
+func usage() { //you will find this in every command line tool in gonomics, this specifies syntax and the order of the inputs. If you are working with a function where you want to introduce options, this would stay the same and in the main function you would specify the options, their default values, and their usage messages. See any command tool to see an example.
 	fmt.Print(
 		"newTool - takes a bed and fasta and converts the bed sequences into amino acid sequences\n" +
 			"Usage:\n" +
@@ -68,7 +77,7 @@ func usage() {
 	flag.PrintDefaults()
 }
 
-func main() {
+func main() { //this function determines errors when running the command. If the number of arguments doesn't match, the input type (string vs bool, etc.) an error will be reported.
 	var expectedNumArgs int = 3
 
 	flag.Usage = usage
@@ -81,11 +90,11 @@ func main() {
 			expectedNumArgs, len(flag.Args()))
 	}
 
-	bedFile := flag.Arg(0)
+	bedFile := flag.Arg(0) //these lines specify the ordering of input
 	fastaFile := flag.Arg(1)
 	outFile := flag.Arg(2)
 
-	functionForTheTool(bedFile, fastaFile, outFile)
+	functionForTheTool(bedFile, fastaFile, outFile) //this is that part of main where the function is actually run when you call for it, an error will be thrown by the compiler if this is not written, since the functionForTheTool will be declared but not be used anywhere.
 }
 ```
 
