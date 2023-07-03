@@ -104,4 +104,4 @@ Notice that any function that's called has the package name, a period and then a
 
 Other simple tools with extra documentation as examples are bedDistanceToChromEnds and faFilter which can each be found in the cmd directory:
 - `gonomics/cmd/bedDistanceToChromEnds`
-- 'gonomics/cmd/faFilter`
+- `gonomics/cmd/faFilter`
