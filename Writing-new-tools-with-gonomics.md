@@ -1,6 +1,6 @@
 ## **Building new command line tools with gonomics packages**
 
-*An example of this code and testing structure can be found in `gonomics/cmd/newTool`*
+*An example of this code and testing structure can be found in `gonomics/cmd/exampleTool`*
 
 Go syntax requires that any function that will be used outside of a single package must begin with a capitalized letter. If there is a function you would like to utilize differently than any of our current tools, first make sure that it would be accessible to the cmd directory by checking its capitalization. 
 
@@ -13,8 +13,6 @@ Generally, in gonomics we have a package for a file type where we have an implem
 These packages will have read and write functions as well as some other useful tools within them. All you would have to do from there to read in a bed file is import the package into your newTool.go file in the command directory.
 
 ```golang
-
-//gonomics/cmd/newTool.go
 
 package main //required if working in the cmd directory, for packages this will say "package packageName"
 
@@ -31,7 +29,7 @@ Let's say you wanted to use this command to read in a bed file and create an ami
 
 ```golang
 
-//gonomics/cmd/newTool.go
+//gonomics/cmd/exampleTool/exampleTool.go
 
 package main
 
@@ -44,7 +42,7 @@ import ( //go formatting requires these to be written in alphabetical order
    "log"
 )
 
-func functionForTheTool(bed string, fasta string, output string) { //again, the inputs are file names so they are read as strings for the argument specification. Since we are writing out a file there is no return argument.
+func bedToAminoAcid(bed string, fasta string, output string) { //again, the inputs are file names so they are read as strings for the argument specification. Since we are writing out a file there is no return argument.
 	bedSeq := make([][]dna.Base, len(bed))
 	aaSeq := make([][]dna.AminoAcid, len(bed))
 	var outRecord []string
@@ -96,7 +94,7 @@ func main() { //this function determines errors when running the command. If the
 	fastaFile := flag.Arg(1)
 	outFile := flag.Arg(2)
 
-	functionForTheTool(bedFile, fastaFile, outFile) //this is that part of main where the function is actually run when you call for it, an error will be thrown by the compiler if this is not written, since the functionForTheTool will be declared but not be used anywhere.
+	bedToAminoAcid(bedFile, fastaFile, outFile) //this is that part of main where the function is actually run when you call for it, an error will be thrown by the compiler if this is not written, since the functionForTheTool will be declared but not be used anywhere.
 }
 ```
 
