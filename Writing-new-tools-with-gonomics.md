@@ -97,7 +97,7 @@ func main() {
 	fastaFile := flag.Arg(1)
 	outFile := flag.Arg(2)
 
-	bedToAminoAcid(bedFile, fastaFile, outFile)
+	bedToAminoAcid(bedFile, fastaFile, outFile) //this is where the actual command is called after compilation, without this line you will get an error that the function is declared and not used
 }
 ```
 
