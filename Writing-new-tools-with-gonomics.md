@@ -30,54 +30,57 @@ Let's say you wanted to use this command to read in a bed file and create an ami
 ```golang
 
 //gonomics/cmd/exampleTool/exampleTool.go
-
 package main
 
-import ( //go formatting requires these to be written in alphabetical order
-   "flag"
-   "fmt"
-   "github.com/vertgenlab/gonomics/bed"
-   "github.com/vertgenlab/gonomics/dna"
-   "github.com/vertgenlab/gonomics/fasta"
-   "log"
+import (
+	"flag"
+	"fmt"
+	"github.com/vertgenlab/gonomics/bed"
+	"github.com/vertgenlab/gonomics/dna"
+	"github.com/vertgenlab/gonomics/fasta"
+	"github.com/vertgenlab/gonomics/fileio"
+	"log"
 )
 
-func bedToAminoAcid(bed string, fasta string, output string) { //again, the inputs are file names so they are read as strings for the argument specification. Since we are writing out a file there is no return argument.
-	bedSeq := make([][]dna.Base, len(bed))
-	aaSeq := make([][]dna.AminoAcid, len(bed))
-	var outRecord []string
-	bedRecords := bed.Read(bed)
-	fastaRecord := fasta.Read(fasta)
+// bedToAminoAcid is  complete function made from gonomics packages, it takes a bed and a fasta and returns the amino acid sequence of all the beds together.
+func bedToAminoAcid(b string, f string, output string) {
+	bedSeq := make([][]dna.Base, len(b))     //this creates a place to store all the bed regions' dna sequences
+	aaSeq := make([][]dna.AminoAcid, len(b)) //this creates a place for all the amino acid sequences that correspond to the dna sequences
+	var outRecord []string                   //this will be the variable that stores the output that will be written to the file
+	bedRecords := bed.Read(b)                //reading the bed
+	fastaRecord := fasta.Read(f)             //reading the fasta
 
-	for i := range bedRecords { //go through each line of the bed
-		for j := range fastaRecord[0].Seq { //this assumes one fasta record in the file, and we are looping through each base of that record
-			if bedRecords[i].ChromStart <= j && j < bedRecords[i].ChromEnd { //if the position in the fasta is the coordinates of a bed record
-				bedSeq[i] = append(bedSeq[i], fastaRecord[0].Seq[j]) //add the sequence to a file containing the sequences of each bed
+	for i := range bedRecords { //for each bedRecord
+		for j := range fastaRecord[0].Seq { //go through each base in the fasta record, assumes one fasta record in the file
+			if bedRecords[i].ChromStart <= j && j < bedRecords[i].ChromEnd { //find locations where the coordinates in the fasta record match the bed coordinates
+				bedSeq[i] = append(bedSeq[i], fastaRecord[0].Seq[j]) //add the sequence for the bed coordinates to the variable for the dna sequences
 			}
 		}
-		aaSeq[i] = append(aaSeq[i], dna.TranslateSeq(bedSeq[i])...) //take each sequence from a bed and translate all of them into amino acids
+		aaSeq[i] = append(aaSeq[i], dna.TranslateSeq(bedSeq[i])...) //translate all the dna sequences to amino acid sequences
 	}
 
-	for k := range aaSeq { //in order to write this out in a human-readable format we need to translate again from amino acid (coded as a byte) into a string, so for each amino acid sequence that we found
-		for l := range aaSeq[k] { //go through each individual amino acid
-			outRecord = append(outRecord, dna.AminoAcidToString(aaSeq[k][l])) //make each byte into a string and store it in outRecord
+	for k := range aaSeq { //for the amino acid(s) that make up each bed record
+		for l := range aaSeq[k] { //look through the amino acid sequence for that bed record
+			outRecord = append(outRecord, dna.AminoAcidToString(aaSeq[k][l])) //write the three-letter code for that amino acid into the variable to store inal output
 		}
 	}
 
-	fileio.Write(output, outRecord) //write outRecord to our output file name from the arguments at the function declaration.
+	fileio.Write(output, outRecord) //write the contents of the outRecord variable to the file specified in the arguments.
 
 }
 
-func usage() { //you will find this in every command line tool in gonomics, this specifies syntax and the order of the inputs. If you are working with a function where you want to introduce options, this would stay the same and in the main function you would specify the options, their default values, and their usage messages. See any command tool to see an example.
+// example of usage functions for commands in the gonomics/cmd directory
+func usage() {
 	fmt.Print(
-		"newTool - takes a bed and fasta and converts the bed sequences into amino acid sequences\n" +
+		"newTool - takes a bed and fasta and converts the bed sequences into amino acide sequences\n" +
 			"Usage:\n" +
 			"newTool bedFile fastaFile\n" +
 			"options:\n")
 	flag.PrintDefaults()
 }
 
-func main() { //this function determines errors when running the command. If the number of arguments doesn't match, the input type (string vs bool, etc.) an error will be reported.
+//example main function for gonomics/cmd directory
+func main() {
 	var expectedNumArgs int = 3
 
 	flag.Usage = usage
@@ -90,11 +93,11 @@ func main() { //this function determines errors when running the command. If the
 			expectedNumArgs, len(flag.Args()))
 	}
 
-	bedFile := flag.Arg(0) //these lines specify the ordering of input
+	bedFile := flag.Arg(0)
 	fastaFile := flag.Arg(1)
 	outFile := flag.Arg(2)
 
-	bedToAminoAcid(bedFile, fastaFile, outFile) //this is that part of main where the function is actually run when you call for it, an error will be thrown by the compiler if this is not written, since the functionForTheTool will be declared but not be used anywhere.
+	bedToAminoAcid(bedFile, fastaFile, outFile)
 }
 ```
 
