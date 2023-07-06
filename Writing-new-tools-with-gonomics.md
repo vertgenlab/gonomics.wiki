@@ -72,9 +72,9 @@ func bedToAminoAcid(b string, f string, output string) {
 // example of usage functions for commands in the gonomics/cmd directory
 func usage() {
 	fmt.Print(
-		"newTool - takes a bed and fasta and converts the bed sequences into amino acide sequences\n" +
+		"bedToAminoAcid - takes a bed and fasta and converts the bed sequences into amino acide sequences\n" +
 			"Usage:\n" +
-			"newTool bedFile fastaFile\n" +
+			"bedToAminoAcid bedFile fastaFile\n" +
 			"options:\n")
 	flag.PrintDefaults()
 }
