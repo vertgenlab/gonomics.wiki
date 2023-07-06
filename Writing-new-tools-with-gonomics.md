@@ -1,6 +1,6 @@
 ## **Building new command line tools with gonomics packages**
 
-*An example of this code and testing structure can be found in `gonomics/cmd/exampleTool`*
+*An example of this code and testing structure can be found in `gonomics/cmd/bedToAminoAcid`*
 
 Go syntax requires that any function that will be used outside of a single package must begin with a capitalized letter. If there is a function you would like to utilize differently than any of our current tools, first make sure that it would be accessible to the cmd directory by checking its capitalization. 
 
@@ -29,7 +29,7 @@ Let's say you wanted to use this command to read in a bed file and create an ami
 
 ```golang
 
-//gonomics/cmd/exampleTool/exampleTool.go
+//gonomics/cmd/bedToAminoAcid/bedToAminoAcid.go
 package main
 
 import (
