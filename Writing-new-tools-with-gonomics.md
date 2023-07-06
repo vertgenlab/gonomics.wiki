@@ -103,6 +103,6 @@ func main() {
 
 Notice that any function that's called has the package name, a period and then a capitalized function name: `bed.Read(arguments)`
 
-Other simple tools with extra documentation as examples are bedDistanceToChromEnds and faFilter which can each be found in the cmd directory:
-- `gonomics/cmd/bedDistanceToChromEnds`
+Other simple tools with extra documentation as examples are bedDistanceFromChromEnds and faFilter which can each be found in the cmd directory:
+- `gonomics/cmd/bedDistanceFromChromEnds`
 - `gonomics/cmd/faFilter`
