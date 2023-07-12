@@ -5,6 +5,9 @@ The default location for Go binaries is `~/go/bin`.  This is where all the binar
 To print a usage statement for any command, run the command with no arguments.
 - `~/go/bin/commandName`
 
+To print usage statements for every command in their command group as well as their usage statements, run the gonomics command:
+- `~/go/bin/gonomics`
+
 The output will give details about options available for that tool and the syntax that it expects for arguments. All option names must follow a dash to be recognized.
 - `~/go/bin/commandName -option input output`
 
